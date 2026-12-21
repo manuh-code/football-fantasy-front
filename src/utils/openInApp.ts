@@ -3,7 +3,7 @@ import { ANDROID_PACKAGE, APP_LINK_HOST, APP_SCHEME, PLAY_STORE_URL } from '@/co
 
 /**
  * El enlace de los **correos que tienen que abrir la app**:
- * `https://fantasymx.cloud/open/{ruta de esta web}`, por ejemplo
+ * `https://site.profantasy.mx/open/{ruta de esta web}`, por ejemplo
  * `/open/pools/{uuid}?tab=predictions` (el botón «Anotar mis marcadores» del
  * recordatorio de quiniela).
  *

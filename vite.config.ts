@@ -143,7 +143,8 @@ export default defineConfig({
         // propio scope (/firebase-cloud-messaging-push-scope). Excluirlo hace que
         // navigator.serviceWorker.register() siempre resuelva contra el archivo
         // estático y lo desacopla del ciclo de vida del SW de la PWA.
-        globIgnores: ['firebase-messaging-sw.js'],
+        // Y sw-retire.js solo se sirve en el dominio anterior (config/nginx/old-domain.conf).
+        globIgnores: ['firebase-messaging-sw.js', 'sw-retire.js'],
         // Archivos planos de la raíz (ads.txt, app-ads.txt, robots.txt, sitemap.xml…)
         // deben llegar tal cual al navegador: sin esto el NavigationRoute del SW los
         // reemplaza por el index.html del SPA y el router muestra la página 404.

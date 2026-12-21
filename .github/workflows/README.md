@@ -116,7 +116,7 @@ script: |
   # Configurar variables
   export DOCKER_IMAGE=ghcr.io/${{ github.repository }}:latest
   export NODE_ENV=production
-  export API_URL=https://api.fantasymx.cloud
+  export API_URL=https://api.profantasy.mx
   
   # Desplegar
   DOCKER_IMAGE=$DOCKER_IMAGE docker-compose up -d

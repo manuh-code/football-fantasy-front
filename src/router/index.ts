@@ -554,7 +554,7 @@ const router = createRouter({
 const AUTH_STATE_ROUTES = new Set(['login', 'register'])
 
 /** Origen público del sitio; las URLs de canonical y og:url deben ser absolutas. */
-const SITE_ORIGIN = 'https://fantasymx.cloud'
+const SITE_ORIGIN = 'https://site.profantasy.mx'
 
 /**
  * Sincroniza title, description, canonical y Open Graph con la ruta activa.

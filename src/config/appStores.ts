@@ -17,8 +17,14 @@ export const ANDROID_PACKAGE = 'org.profantasy.mobile'
 export const APP_SCHEME = 'profantasy'
 
 /**
- * El dominio que reclaman las apps (Universal Links / App Links). Fijo y no
+ * El dominio de los `intent:` de "Ya tengo la app" en Android. Fijo y no
  * `window.location.host`: en local o en otro entorno la app sigue reclamando éste.
+ *
+ * Es el dominio ANTERIOR a propósito, aunque la web ya viva en `site.profantasy.mx`:
+ * lo reclaman todas las apps, las viejas y las nuevas, y un `intent:` con el nuevo
+ * mandaría a Google Play a quien tiene instalada una versión de antes del cambio.
+ * Nadie ve esta URL (no se navega a ella, solo elige el filtro del manifiesto).
+ * Pasa a `site.profantasy.mx` cuando se retiren esas versiones.
  */
 export const APP_LINK_HOST = 'fantasymx.cloud'
 
