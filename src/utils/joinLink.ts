@@ -2,7 +2,7 @@ import type { RouteLocationRaw } from 'vue-router'
 import { ANDROID_PACKAGE, APP_LINK_HOST, APP_SCHEME, PLAY_STORE_URL } from '@/config/appStores'
 
 /**
- * El enlace de "Compartir invitación": `https://fantasymx.cloud/join/{modo}/{código}`.
+ * El enlace de "Compartir invitación": `https://site.profantasy.mx/join/{modo}/{código}`.
  *
  * **Es un contrato con las dos apps.** `JoinLink.build` (sharedLogic del móvil) arma
  * el mismo enlace byte a byte, y lo reclaman los Universal Links de iOS

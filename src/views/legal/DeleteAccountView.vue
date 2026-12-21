@@ -306,7 +306,7 @@ const settingsTarget = computed(() =>
 const company = {
   appName: "Pro Fantasy",
   contactEmail: "admin@profantasy.mx",
-  website: "https://fantasymx.cloud",
+  website: "https://site.profantasy.mx",
   privacyUrl: "https://profantasy.mx/privacidad",
   paymentProvider: "Stripe",
   backupRetention: "30 días",

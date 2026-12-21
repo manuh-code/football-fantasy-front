@@ -14,13 +14,13 @@ durante el torneo (Apertura / Clausura).
 
 ## Product Purpose
 
-Pro Fantasy (dominio fantasymx.cloud) es una plataforma de fútbol para competir con amigos: fantasy
+Pro Fantasy (dominio profantasy.mx) es una plataforma de fútbol para competir con amigos: fantasy
 con draft en vivo y duelos cara a cara cada jornada, quinielas de marcador exacto y Survivor con
-vidas, sobre datos reales del fútbol. Se usa en la web (fantasymx.cloud) y en la app de iOS; la de
+vidas, sobre datos reales del fútbol. Se usa en la web (site.profantasy.mx) y en la app de iOS; la de
 Android está en camino.
 
 El éxito de la landing de descarga (https://profantasy.mx/landingpage, repo `profantasy`) se mide en
-descargas de la app. `fantasymx.cloud/landingpage` redirige ahí (301).
+descargas de la app. `site.profantasy.mx/landingpage` redirige ahí (301).
 
 ## Positioning
 

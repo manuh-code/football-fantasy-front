@@ -142,7 +142,7 @@ Aquí solo queda la redirección:
 
 ## Abrir la app desde un enlace (Universal Links / App Links)
 
-Añadido 2026-10-12. El correo de invitación manda a `https://fantasymx.cloud/invitations/{token}`; para que en un
+Añadido 2026-10-12. El correo de invitación manda a `https://site.profantasy.mx/invitations/{token}`; para que en un
 teléfono con la app instalada ese mismo enlace la abra, este dominio publica dos archivos de verificación, que Apple
 y Google leen por su cuenta:
 
@@ -162,7 +162,7 @@ dominio siguen abriéndose en el navegador; ampliar es añadir un `components` a
 ### El enlace de "Compartir invitación": `/join/{modo}/{código}`
 
 Lo que comparten los botones de liga y quiniela (`buildJoinLink` en `src/utils/joinLink.ts`, usado por
-`UserFantasyLeagueComponent`, `PoolComponent` y `PoolGroupComponent`) es `https://fantasymx.cloud/join/fantasy/BR5io`
+`UserFantasyLeagueComponent`, `PoolComponent` y `PoolGroupComponent`) es `https://site.profantasy.mx/join/fantasy/BR5io`
 (o `pool`/`survivor`), **el mismo enlace byte a byte que arman las apps** (`JoinLink.build` en el móvil). Antes eran
 `/my/fantasy/leagues?join=`, `/pools?join=` y `/survivor?join=`: esas rutas siguen leyendo `?join=` y abriendo la hoja,
 así que los enlaces viejos siguen sirviendo, pero no abren la app.
@@ -182,7 +182,7 @@ así que los enlaces viejos siguen sirviendo, pero no abren la app.
 ### El botón de un correo que abre la app: `/open/{ruta}`
 
 Añadido 2026-11-02 (sin desplegar). El «Anotar mis marcadores» del recordatorio de quiniela manda a
-`https://fantasymx.cloud/open/pools/{uuid}?tab=predictions` (el API lo arma con `PushRoute::openInApp`). Detrás de
+`https://site.profantasy.mx/open/pools/{uuid}?tab=predictions` (el API lo arma con `PushRoute::openInApp`). Detrás de
 `/open` va **una ruta de esta misma web**, y `src/utils/openInApp.ts` solo acepta las que la app sabe abrir (`pools`,
 `survivor`, `fantasy`, `my`): no es un redireccionador abierto.
 
@@ -209,10 +209,30 @@ verificación en el `CLAUDE.md` del móvil ("Abrir la app desde Compartir invita
 - Vite 8 copia `public/.well-known/` a `dist/` (probado) y `scripts/prerender.mjs` solo añade archivos, no limpia.
 
 **Not verified**: nginx no se ejecutó (la máquina no lo tenía), y nada de esto se ha desplegado. Después de desplegar:
-`curl -sI https://fantasymx.cloud/.well-known/apple-app-site-association` (200, `application/json`, sin redirección),
-`https://app-site-association.cdn-apple.com/a/v1/fantasymx.cloud` (lo que Apple tiene en caché; tarda en actualizarse) y
-`https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://fantasymx.cloud&relation=delegate_permission/common.handle_all_urls`.
+`curl -sI https://site.profantasy.mx/.well-known/apple-app-site-association` (200, `application/json`, sin redirección),
+`https://app-site-association.cdn-apple.com/a/v1/site.profantasy.mx` (lo que Apple tiene en caché; tarda en actualizarse) y
+`https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://site.profantasy.mx&relation=delegate_permission/common.handle_all_urls`.
 Si hay un CDN o proxy delante de nginx, comprobar que no sirve un desafío o un HTML distinto a esos dos lectores.
+
+## Cambio de dominio: `fantasymx.cloud` → `site.profantasy.mx`
+
+Escrito el 2026-12-20, sin desplegar. Plan de los tres repos: `PLAN-cambio-dominio-profantasy.md` en la raíz del workspace.
+
+- **El origen público está en cuatro sitios que cambian juntos**: `SITE_ORIGIN` (`src/router/index.ts`), `SITE`
+  (`scripts/prerender.mjs`, que da también el sitemap), `index.html` y `public/robots.txt`.
+- **`APP_LINK_HOST` sigue en `fantasymx.cloud` a propósito**: es el host de los `intent:` de "Ya tengo la app", y las apps de
+  Android anteriores al cambio solo declaran ése. Las nuevas declaran los dos.
+- **El retiro del dominio anterior está escrito y APAGADO**: `config/nginx/old-domain.conf` redirige (301) a la misma ruta de
+  `site.` y sigue contestando directo `.well-known`, `ads.txt` y `app-ads.txt`. Se enciende quitando la almohadilla de su
+  `COPY` en el `Dockerfile`, solo con certificado en `site.` y con el proxy del VPS pasando el `Host` original.
+- **Sin `public/sw-retire.js` la redirección no llega a quien ya visitó la web**: el service worker de la PWA contesta las
+  navegaciones desde su caché. En el dominio anterior, `/sw.js` y `/firebase-messaging-sw.js` entregan ese archivo, que borra
+  las cachés y se da de baja. Espera como cualquier versión nueva y lo aplica `usePwaAutoUpdate`, así que tampoco interrumpe un
+  draft. **Probado** en Chrome sin ventana con dos servidores locales: la pestaña abierta se queda en la caché vieja, y al
+  cambiar de pantalla pasa a la misma ruta del dominio nuevo. **No probado**: nginx de verdad (no está instalado aquí), Safari
+  ni una PWA instalada.
+- La sesión no pasa de un dominio al otro (`localStorage` es por origen): hay que volver a entrar, reinstalar la PWA y volver a
+  dar permiso de avisos.
 
 ## Aviso de privacidad y términos
 
@@ -240,4 +260,4 @@ All client vars are prefixed `VITE_`. See `.env.example`:
 
 ## Deployment
 
-Push to `main` triggers [.github/workflows/deploy.yml](.github/workflows/deploy.yml): it builds the multi-stage `Dockerfile` (`production` target = nginx serving `dist/`), pushes the image to Docker Hub, and deploys to the VPS (production: fantasymx.cloud). `VITE_*` values are passed as Docker **build args** — a new env var must be added to both the workflow and the `Dockerfile` `ARG`/`ENV` list to reach the production build. Active development happens on `develop`.
+Push to `main` triggers [.github/workflows/deploy.yml](.github/workflows/deploy.yml): it builds the multi-stage `Dockerfile` (`production` target = nginx serving `dist/`), pushes the image to Docker Hub, and deploys to the VPS (production: `site.profantasy.mx`; until the domain change ships, `fantasymx.cloud`). `VITE_*` values are passed as Docker **build args** — a new env var must be added to both the workflow and the `Dockerfile` `ARG`/`ENV` list to reach the production build. Active development happens on `develop`.

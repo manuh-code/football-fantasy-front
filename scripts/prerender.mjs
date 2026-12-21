@@ -28,7 +28,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
-const SITE = 'https://fantasymx.cloud'
+const SITE = 'https://site.profantasy.mx'
 const OG_IMAGE = `${SITE}/img/og-cover.png`
 
 const readJson = (p) => JSON.parse(readFileSync(resolve(root, p), 'utf8'))

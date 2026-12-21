@@ -24,7 +24,7 @@ Para que el despliegue funcione correctamente, necesitas agregar los siguientes 
 ### ⚠️ NUEVOS Secrets de Variables de Entorno (AGREGAR ESTOS)
 
 #### `VITE_API_BASE_URL`
-**Valor:** `https://api.fantasymx.cloud/api/`
+**Valor:** `https://api.profantasy.mx/api/`
 
 - URL de tu API en producción
 - **IMPORTANTE:** Debe terminar con `/api/`
@@ -72,7 +72,7 @@ El workflow se ejecutará automáticamente y construirá la imagen con las varia
    docker logs fantasymx_front_nginx
    ```
 3. Abre tu aplicación en `http://tu-servidor:3000`
-4. Abre la consola del navegador (F12) y verifica que las peticiones vayan a `https://api.fantasymx.cloud/api/`
+4. Abre la consola del navegador (F12) y verifica que las peticiones vayan a `https://api.profantasy.mx/api/`
 
 ## 🐛 Troubleshooting
 
@@ -95,7 +95,7 @@ Si las variables no se aplican:
    docker exec -it fantasymx_front_nginx sh
    
    # Buscar el archivo JS principal y verificar la URL
-   grep -r "api.fantasymx.cloud" /usr/share/nginx/html/assets/
+   grep -r "api.profantasy.mx" /usr/share/nginx/html/assets/
    ```
 
    Deberías ver tu URL de producción en los archivos JavaScript compilados.
