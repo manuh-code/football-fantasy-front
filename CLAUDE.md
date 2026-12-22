@@ -216,15 +216,16 @@ Si hay un CDN o proxy delante de nginx, comprobar que no sirve un desafío o un 
 
 ## Cambio de dominio: `fantasymx.cloud` → `site.profantasy.mx`
 
-Escrito el 2026-12-20, sin desplegar. Plan de los tres repos: `PLAN-cambio-dominio-profantasy.md` en la raíz del workspace.
+Desplegado el 2026-12-20, salvo la redirección del dominio anterior. Plan de los tres repos: `PLAN-cambio-dominio-profantasy.md` en la raíz del workspace.
 
 - **El origen público está en cuatro sitios que cambian juntos**: `SITE_ORIGIN` (`src/router/index.ts`), `SITE`
   (`scripts/prerender.mjs`, que da también el sitemap), `index.html` y `public/robots.txt`.
 - **`APP_LINK_HOST` sigue en `fantasymx.cloud` a propósito**: es el host de los `intent:` de "Ya tengo la app", y las apps de
   Android anteriores al cambio solo declaran ése. Las nuevas declaran los dos.
-- **El retiro del dominio anterior está escrito y APAGADO**: `config/nginx/old-domain.conf` redirige (301) a la misma ruta de
-  `site.` y sigue contestando directo `.well-known`, `ads.txt` y `app-ads.txt`. Se enciende quitando la almohadilla de su
-  `COPY` en el `Dockerfile`, solo con certificado en `site.` y con el proxy del VPS pasando el `Host` original.
+- **El dominio anterior redirige** (encendido el 2026-12-21, sin desplegar): `config/nginx/old-domain.conf` responde 301 a la misma
+  ruta de `site.` y sigue contestando directo `.well-known`, `ads.txt` y `app-ads.txt`. Lo activa su `COPY` en el `Dockerfile`, y el
+  `RUN nginx -t` de al lado hace fallar la build si alguna configuración está mal. Depende de que el proxy del VPS pase el `Host`
+  original de cada dominio. Los navegadores guardan un 301: apagarlo no lo deshace para quien ya pasó por él.
 - **Sin `public/sw-retire.js` la redirección no llega a quien ya visitó la web**: el service worker de la PWA contesta las
   navegaciones desde su caché. En el dominio anterior, `/sw.js` y `/firebase-messaging-sw.js` entregan ese archivo, que borra
   las cachés y se da de baja. Espera como cualquier versión nueva y lo aplica `usePwaAutoUpdate`, así que tampoco interrumpe un
