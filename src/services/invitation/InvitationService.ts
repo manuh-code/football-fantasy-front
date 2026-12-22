@@ -4,8 +4,10 @@ import { ApiResponse } from "@/interfaces/api/ApiResponse";
 import {
   InvitableType,
   Invitation,
+  InvitationCandidates,
   InvitationCreatePayload,
   InvitationGuestSeats,
+  InvitationLink,
   PendingInvitations,
 } from "@/interfaces/invitation/Invitation";
 
@@ -93,6 +95,59 @@ export class InvitationService {
     if (response.data.code !== 200) {
       throw new AxiosError("Failed to decline invitation");
     }
+  }
+
+  /** Los amigos del admin para la hoja de invitar. Silenciosa: sin ella queda invitar por correo. */
+  async candidates(
+    invitableType: InvitableType,
+    invitableUuid: string,
+    search: string,
+  ): Promise<InvitationCandidates> {
+    const response = await this.api.get<ApiResponse<InvitationCandidates>>(
+      `invitations/${invitableType}/${invitableUuid}/candidates`,
+      {
+        params: search ? { search } : {},
+        _silent: true,
+      } as AxiosRequestConfig & { _silent?: boolean },
+    );
+
+    if (response.data.code === 200) {
+      return response.data.data;
+    }
+    throw new AxiosError("Failed to fetch friends to invite");
+  }
+
+  /** El enlace personal de un amigo: 201 si creó su invitación, 200 si ya tenía una viva. */
+  async linkForFriend(
+    invitableType: InvitableType,
+    invitableUuid: string,
+    friendUuid: string,
+  ): Promise<InvitationLink> {
+    const response = await this.api.post<ApiResponse<InvitationLink>>(
+      "invitations/link",
+      {
+        invitable_type: invitableType,
+        invitable_uuid: invitableUuid,
+        friend_uuid: friendUuid,
+      },
+    );
+
+    if (response.data.code === 200 || response.data.code === 201) {
+      return response.data.data;
+    }
+    throw new AxiosError("Failed to create invitation link");
+  }
+
+  /** El enlace de una invitación pendiente, sea a un amigo o a un correo. */
+  async linkForInvitation(invitationUuid: string): Promise<InvitationLink> {
+    const response = await this.api.get<ApiResponse<InvitationLink>>(
+      `invitations/${invitationUuid}/link`,
+    );
+
+    if (response.data.code === 200) {
+      return response.data.data;
+    }
+    throw new AxiosError("Failed to fetch invitation link");
   }
 
   async cancel(invitationUuid: string): Promise<void> {

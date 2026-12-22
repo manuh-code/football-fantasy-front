@@ -1,9 +1,9 @@
 {
   "invite": {
     "trigger": "Invite",
-    "title": "Invite by email",
-    "subtitleLeague": "We email them a link to join the league",
-    "subtitlePool": "We email them a link to join the pool",
+    "title": "Invite",
+    "subtitleLeague": "Share a personal link or send an email to join the league",
+    "subtitlePool": "Share a personal link or send an email to join the pool",
     "emailLabel": "Email address",
     "emailPlaceholder": "name{'@'}email.com",
     "send": "Send invitation",
@@ -19,7 +19,7 @@
       "cancel": "Cancel invitation",
       "cancelled": "Invitation cancelled"
     },
-    "subtitleSurvivor": "We email them a link to join the survivor"
+    "subtitleSurvivor": "Share a personal link or send an email to join the survivor"
   },
   "accept": {
     "eyebrowLeague": "Fantasy league invitation",
@@ -47,7 +47,11 @@
     "invalidBody": "The invitation may have expired or the admin cancelled it. Ask them for a new one.",
     "goHome": "Go home",
     "closed": "This league or pool already started, so the invitation may no longer be acceptable.",
-    "someone": "whoever invited you"
+    "someone": "whoever invited you",
+    "eyebrowSurvivor": "Survivor invitation",
+    "goToSurvivor": "Go to the survivor",
+    "signInBodyFriend": "This invitation is personal. Sign in with your account to accept it.",
+    "wrongAccountBodyFriend": "This invitation is personal and belongs to another account. If it's yours, sign in with the account that was invited."
   },
   "join": {
     "eyebrowFantasy": "Fantasy league invitation",
@@ -74,5 +78,25 @@
     "eyebrowInvitation": "Invitation",
     "title": "Continue in the Pro Fantasy app",
     "bodyMobile": "This is played from the app. If you don't have it yet, download it for free and sign in."
+  },
+  "friends": {
+    "title": "Your friends",
+    "hint": "Each friend gets their own link, which only works with their account.",
+    "search": "Search friends",
+    "noMatches": "No friends match your search.",
+    "member": "Already in",
+    "invited": "Invitation pending"
+  },
+  "link": {
+    "share": "Share",
+    "shareWith": "Share link for {name}",
+    "title": "Link for {name}",
+    "personal": "It's personal and single-use: even if they forward it, no one else can accept it.",
+    "whatsapp": "WhatsApp",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "more": "More options",
+    "close": "Close link",
+    "copyFailed": "Couldn't copy the link"
   }
 }

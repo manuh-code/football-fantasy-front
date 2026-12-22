@@ -1,9 +1,9 @@
 {
   "invite": {
     "trigger": "Invitar",
-    "title": "Invitar por correo",
-    "subtitleLeague": "Se le manda un correo con el enlace para unirse a la liga",
-    "subtitlePool": "Se le manda un correo con el enlace para unirse a la quiniela",
+    "title": "Invitar",
+    "subtitleLeague": "Comparte un enlace personal o manda un correo para unirse a la liga",
+    "subtitlePool": "Comparte un enlace personal o manda un correo para unirse a la quiniela",
     "emailLabel": "Correo electrónico",
     "emailPlaceholder": "nombre{'@'}correo.com",
     "send": "Enviar invitación",
@@ -19,7 +19,7 @@
       "cancel": "Cancelar invitación",
       "cancelled": "Invitación cancelada"
     },
-    "subtitleSurvivor": "Se le manda un correo con el enlace para unirse al survivor"
+    "subtitleSurvivor": "Comparte un enlace personal o manda un correo para unirse al survivor"
   },
   "accept": {
     "eyebrowLeague": "Invitación a liga fantasy",
@@ -47,7 +47,11 @@
     "invalidBody": "La invitación pudo vencer o el administrador la canceló. Pídele una nueva.",
     "goHome": "Ir al inicio",
     "closed": "Esta liga o quiniela ya arrancó, la invitación puede que ya no se pueda aceptar.",
-    "someone": "quien te invitó"
+    "someone": "quien te invitó",
+    "eyebrowSurvivor": "Invitación a survivor",
+    "goToSurvivor": "Ir al survivor",
+    "signInBodyFriend": "Esta invitación es personal. Entra con tu cuenta para aceptarla.",
+    "wrongAccountBodyFriend": "Esta invitación es personal y va a otra cuenta. Si es tuya, entra con la cuenta a la que te invitaron."
   },
   "join": {
     "eyebrowFantasy": "Invitación a liga fantasy",
@@ -74,5 +78,25 @@
     "eyebrowInvitation": "Invitación",
     "title": "Continúa en la app de Pro Fantasy",
     "bodyMobile": "Esto se juega desde la app. Si todavía no la tienes, descárgala gratis y entra con tu cuenta."
+  },
+  "friends": {
+    "title": "Tus amigos",
+    "hint": "Cada amigo recibe su propio enlace, que sólo funciona con su cuenta.",
+    "search": "Buscar amigo",
+    "noMatches": "Ningún amigo coincide con la búsqueda.",
+    "member": "Ya está dentro",
+    "invited": "Invitación pendiente"
+  },
+  "link": {
+    "share": "Compartir",
+    "shareWith": "Compartir enlace para {name}",
+    "title": "Enlace para {name}",
+    "personal": "Es personal y de un solo uso: aunque lo reenvíe, nadie más puede aceptarlo.",
+    "whatsapp": "WhatsApp",
+    "copy": "Copiar enlace",
+    "copied": "Copiado",
+    "more": "Más opciones",
+    "close": "Cerrar enlace",
+    "copyFailed": "No se pudo copiar el enlace"
   }
 }

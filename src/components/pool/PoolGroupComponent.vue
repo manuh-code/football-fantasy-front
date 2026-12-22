@@ -129,9 +129,10 @@
           </div>
         </div>
 
-        <!-- Access code (admin can copy and share it) -->
+        <!-- Repartir la quiniela (su admin). El código sólo sale en las que todavía lo
+             admiten: con boletos se entra únicamente por invitación. -->
         <div
-          v-if="pool.access_code"
+          v-if="pool.is_admin || pool.access_code"
           class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700/60 p-4"
         >
           <!-- Pool full — inviting more people would be pointless, so the
@@ -147,6 +148,7 @@
           </div>
 
           <template v-else>
+          <template v-if="pool.access_code">
           <p
             class="text-2xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1.5"
           >
@@ -203,12 +205,14 @@
             </button>
           </div>
 
-          <!-- Invitar por correo: para quien no está a mano para pasarle el
-               código. El invitado recibe el enlace y entra sin teclearlo. -->
+          </template>
+
+          <!-- Invitar: un enlace personal para un amigo, o un correo. -->
           <button
             type="button"
             @click="isInviteOpen = true"
-            class="mt-2 w-full h-11 flex items-center justify-center gap-1.5 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 transition-transform active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+            :class="{ 'mt-2': pool.access_code }"
+            class="w-full h-11 flex items-center justify-center gap-1.5 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 transition-transform active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
           >
             <v-icon name="hi-solid-mail" class="w-4 h-4" aria-hidden="true" />
             <span class="text-footnote font-semibold">{{ $t("invitation.invite.trigger") }}</span>
