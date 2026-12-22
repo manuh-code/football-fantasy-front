@@ -159,6 +159,14 @@ y Google leen por su cuenta:
 Se reclaman `/invitations/*`, desde 2026-10-13 `/join/*` y desde 2026-11-02 `/open/*` (abajo). El resto de rutas del
 dominio siguen abriéndose en el navegador; ampliar es añadir un `components` aquí y un `pathPrefix` en el `AndroidManifest.xml` del móvil.
 
+### El enlace personal de un amigo: `/open/invitations/{token}`
+
+Añadido 2026-12-21. En `InviteMemberModal`, el admin elige a un amigo (`InviteFriendsSection`) o una invitación pendiente y
+`InvitationLinkPanel` da WhatsApp, Copiar y la hoja del sistema. La `url` y el `text` los arma el API (`invitations/link`); aquí
+sólo se juntan. **Sólo lo acepta la cuenta invitada**, a diferencia de `/join`, que sirve a cualquiera. `InvitationView` decide si es
+de otra cuenta con `is_mine`, nunca comparando correos (en las de amigos llega enmascarado). El survivor invita desde
+`SurvivorInviteCard`, y la quiniela enseña Invitar al admin aunque no haya `access_code`.
+
 ### El enlace de "Compartir invitación": `/join/{modo}/{código}`
 
 Lo que comparten los botones de liga y quiniela (`buildJoinLink` en `src/utils/joinLink.ts`, usado por

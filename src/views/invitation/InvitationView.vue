@@ -122,7 +122,7 @@
               class="mt-5 w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white text-callout font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
               @click="goToInvitable"
             >
-              {{ isPool ? $t("invitation.accept.goToPool") : $t("invitation.accept.goToLeague") }}
+              {{ goToLabel }}
             </button>
           </template>
 
@@ -163,7 +163,11 @@
               {{ $t("invitation.accept.signInTitle") }}
             </h2>
             <p class="mt-1.5 text-footnote leading-relaxed text-gray-600 dark:text-gray-400">
-              {{ $t("invitation.accept.signInBody", { email: invitation.email }) }}
+              {{
+                isFromEmail
+                  ? $t("invitation.accept.signInBody", { email: invitation.email })
+                  : $t("invitation.accept.signInBodyFriend")
+              }}
             </p>
             <button
               type="button"
@@ -181,10 +185,12 @@
             </h2>
             <p class="mt-1.5 text-footnote leading-relaxed text-gray-600 dark:text-gray-400">
               {{
-                $t("invitation.accept.wrongAccountBody", {
-                  email: invitation.email,
-                  current: currentEmail,
-                })
+                isFromEmail
+                  ? $t("invitation.accept.wrongAccountBody", {
+                      email: invitation.email,
+                      current: currentEmail,
+                    })
+                  : $t("invitation.accept.wrongAccountBodyFriend")
               }}
             </p>
             <button
@@ -198,7 +204,7 @@
 
           <!-- Todo listo para responder -->
           <template v-else>
-            <p class="text-footnote text-gray-600 dark:text-gray-400">
+            <p v-if="isFromEmail" class="text-footnote text-gray-600 dark:text-gray-400">
               {{ $t("invitation.accept.forEmail", { email: invitation.email }) }}
             </p>
 
@@ -277,11 +283,22 @@ const isDeclined = ref(false);
 const invitable = computed(() => invitation.value?.invitable ?? null);
 const isPool = computed(() => invitable.value?.type === "pool_group");
 
-const eyebrow = computed(() =>
-  isPool.value
-    ? t("invitation.accept.eyebrowPool")
-    : t("invitation.accept.eyebrowLeague"),
-);
+const isSurvivor = computed(() => invitable.value?.type === "survivor_pool");
+
+/** El admin escribió un correo; en la de un amigo no hay correo que enseñar. */
+const isFromEmail = computed(() => (invitation.value?.source ?? "email") === "email");
+
+const eyebrow = computed(() => {
+  if (isPool.value) return t("invitation.accept.eyebrowPool");
+  if (isSurvivor.value) return t("invitation.accept.eyebrowSurvivor");
+  return t("invitation.accept.eyebrowLeague");
+});
+
+const goToLabel = computed(() => {
+  if (isPool.value) return t("invitation.accept.goToPool");
+  if (isSurvivor.value) return t("invitation.accept.goToSurvivor");
+  return t("invitation.accept.goToLeague");
+});
 
 const currentEmail = computed(() => userStore.getUserData?.email ?? "");
 
@@ -310,12 +327,9 @@ const needsAccount = computed(
   () => !isAuthenticated.value && (invitation.value?.requires_account ?? false),
 );
 
+/** Lo dice el API: el enlace se comparte, y quien lo abre puede no ser a quien va. */
 const isWrongAccount = computed(
-  () =>
-    isAuthenticated.value &&
-    !!currentEmail.value &&
-    currentEmail.value.trim().toLowerCase() !==
-      (invitation.value?.email ?? "").trim().toLowerCase(),
+  () => isAuthenticated.value && invitation.value?.is_mine === false,
 );
 
 const expiresLabel = computed(() => {

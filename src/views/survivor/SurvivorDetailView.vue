@@ -9,6 +9,8 @@
         @select="onSelect"
       />
 
+      <SurvivorInviteCard :survivor-uuid="survivorUuid" />
+
       <div class="animate-page-enter">
         <SurvivorMyPicksComponent v-if="activeTab === 'mypicks'" :survivor-uuid="survivorUuid" />
         <SurvivorRulesComponent v-else-if="activeTab === 'rules'" :survivor-uuid="survivorUuid" />
@@ -27,6 +29,7 @@ import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 import SurvivorDetailComponent from "@/components/survivor/SurvivorDetailComponent.vue";
+import SurvivorInviteCard from "@/components/survivor/SurvivorInviteCard.vue";
 import SurvivorMyPicksComponent from "@/components/survivor/SurvivorMyPicksComponent.vue";
 import SurvivorRulesComponent from "@/components/survivor/SurvivorRulesComponent.vue";
 import HomeMenu from "@/components/home/HomeMenu.vue";

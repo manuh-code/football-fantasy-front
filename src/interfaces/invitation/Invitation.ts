@@ -52,6 +52,14 @@ export interface Invitation {
   expires_at: string | null;
   responded_at: string | null;
   created_at: string;
+  /** Por dónde llegó. En la de un amigo o un grupo, `email` viene enmascarado o vacío. */
+  source: "email" | "friend" | "group";
+  invited_user?: InvitationUser;
+  /**
+   * Si es de la sesión que la abre; null sin sesión. Sólo en la vista previa del
+   * enlace (`invitations/token`). No se deduce del correo: puede venir enmascarado.
+   */
+  is_mine?: boolean | null;
   /** El correo invitado todavía no tiene cuenta: hay que registrarse primero. */
   requires_account: boolean;
   inviter: {
@@ -59,6 +67,35 @@ export interface Invitation {
     avatar: string | null;
   };
   invitable: InvitationInvitable | null;
+}
+
+export interface InvitationUser {
+  uuid: string;
+  nickname: string | null;
+  fullname: string;
+  avatar: string;
+}
+
+/** Un amigo del admin y lo que ya es para esta competencia. */
+export interface InvitationCandidate extends InvitationUser {
+  invitation_status: "member" | "invited" | "available";
+}
+
+export interface InvitationCandidates {
+  friends: InvitationCandidate[];
+  has_more: boolean;
+}
+
+/** El enlace personal de una invitación: sólo lo puede aceptar su destinatario. */
+export interface InvitationLink {
+  invitation_uuid: string;
+  url: string;
+  /** El mensaje para acompañarlo, ya traducido y sin el enlace dentro. */
+  text: string;
+  expires_at: string;
+  source: Invitation["source"];
+  email: string;
+  invited_user: InvitationUser | null;
 }
 
 export interface InvitationCreatePayload {
