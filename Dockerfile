@@ -52,9 +52,10 @@ RUN npm run build
 
 FROM nginx:stable-alpine AS production
 COPY config/nginx/nginx.conf /etc/nginx/conf.d/default.conf
-# Retiro de fantasymx.cloud (301 a site.profantasy.mx). Se activa quitando la almohadilla, y
-# solo cuando site.profantasy.mx tenga certificado: antes manda a la gente a un error de TLS.
-# COPY config/nginx/old-domain.conf /etc/nginx/conf.d/old-domain.conf
+# Retiro de fantasymx.cloud: 301 a site.profantasy.mx. Se apaga quitando esta línea.
+COPY config/nginx/old-domain.conf /etc/nginx/conf.d/old-domain.conf
+# Una configuración mala rompe aquí la build, y no el contenedor al arrancar en producción.
+RUN nginx -t
 COPY --from=build /var/www/dist /usr/share/nginx/html
 
 EXPOSE 80
