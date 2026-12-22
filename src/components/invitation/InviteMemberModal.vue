@@ -46,6 +46,17 @@
       </p>
     </div>
 
+    <InvitationLinkPanel v-if="link" :link="link" @close="link = null" />
+
+    <InviteFriendsSection
+      v-if="isVisible"
+      ref="friendsSection"
+      :invitable-type="invitableType"
+      :invitable-uuid="invitableUuid"
+      :busy="isLinking"
+      @share="shareWithFriend"
+    />
+
     <form class="space-y-4" @submit.prevent="submit">
       <div>
         <label
@@ -122,7 +133,7 @@
         >
           <div class="flex-1 min-w-0">
             <p class="text-footnote font-medium text-gray-900 dark:text-white truncate">
-              {{ invitation.email }}
+              {{ invitation.invited_user?.fullname?.trim() || invitation.email }}
             </p>
             <p
               v-if="invitation.expires_at"
@@ -131,6 +142,17 @@
               {{ $t("invitation.invite.pending.expires", { date: formatDate(invitation.expires_at) }) }}
             </p>
           </div>
+
+          <button
+            type="button"
+            class="w-11 h-11 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 active:scale-90 transition-all duration-150 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+            :aria-label="$t('invitation.link.shareWith', { name: invitation.invited_user?.fullname?.trim() || invitation.email })"
+            :title="$t('invitation.link.share')"
+            :disabled="isLinking"
+            @click="shareInvitation(invitation.uuid)"
+          >
+            <v-icon name="hi-solid-share" class="w-4 h-4" aria-hidden="true" />
+          </button>
 
           <button
             type="button"
@@ -163,12 +185,16 @@
 import { computed, nextTick, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import BottomSheet from "@/components/ui/BottomSheet.vue";
+import InvitationLinkPanel from "@/components/invitation/InvitationLinkPanel.vue";
+import InviteFriendsSection from "@/components/invitation/InviteFriendsSection.vue";
 import InvitationService from "@/services/invitation/InvitationService";
 import { useValidationStore } from "@/store";
 import {
   InvitableType,
   Invitation,
+  InvitationCandidate,
   InvitationGuestSeats,
+  InvitationLink,
 } from "@/interfaces/invitation/Invitation";
 
 const props = defineProps<{
@@ -197,6 +223,9 @@ const pending = ref<Invitation[]>([]);
 const guestSeats = ref<InvitationGuestSeats | null>(null);
 const isLoadingPending = ref(false);
 const cancellingUuid = ref("");
+const link = ref<InvitationLink | null>(null);
+const isLinking = ref(false);
+const friendsSection = ref<InstanceType<typeof InviteFriendsSection> | null>(null);
 const emailInput = ref<HTMLInputElement | null>(null);
 
 const subtitle = computed(() => {
@@ -258,6 +287,7 @@ watch(
 
     email.value = "";
     lastSentTo.value = "";
+    link.value = null;
     guestSeats.value = null;
     validationStore.clearValidatorError();
     await loadPending();
@@ -321,11 +351,48 @@ async function submit(): Promise<void> {
   }
 }
 
+/**
+ * Pide el enlace y lo enseña en su panel. Lo que lo impide (cupo lleno, sin boletos,
+ * ya es miembro) lo dice el toast del interceptor; se limpia el store de validación
+ * porque ese error no es del campo del correo.
+ */
+async function requestLink(request: () => Promise<InvitationLink>): Promise<boolean> {
+  if (isLinking.value) return false;
+
+  isLinking.value = true;
+  try {
+    link.value = await request();
+    return true;
+  } catch {
+    validationStore.clearValidatorError();
+    return false;
+  } finally {
+    isLinking.value = false;
+  }
+}
+
+async function shareWithFriend(friend: InvitationCandidate): Promise<void> {
+  const done = await requestLink(() =>
+    InvitationService.linkForFriend(props.invitableType, props.invitableUuid, friend.uuid),
+  );
+  if (!done) return;
+
+  // Pedir el enlace deja una invitación pendiente: la lista y su estado cambian.
+  void loadPending(true);
+  void friendsSection.value?.load();
+}
+
+async function shareInvitation(uuid: string): Promise<void> {
+  await requestLink(() => InvitationService.linkForInvitation(uuid));
+}
+
 async function cancel(uuid: string): Promise<void> {
   cancellingUuid.value = uuid;
   try {
     await InvitationService.cancel(uuid);
     pending.value = pending.value.filter((item) => item.uuid !== uuid);
+    if (link.value?.invitation_uuid === uuid) link.value = null;
+    void friendsSection.value?.load();
     void loadPending(true);
   } finally {
     cancellingUuid.value = "";
